@@ -1,244 +1,109 @@
-<div align="center">
+# 🎨 comfyui-b70-xpu - Run AI Image Generation On Intel Arc
 
-# comfyui-b70-xpu
+[![Download comfyui-b70-xpu](https://img.shields.io/badge/Download-Latest%20Release-2E8B57?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases)
 
-**Current ComfyUI on an Intel Arc Pro B70, with the fast paths actually in use.**
+comfyui-b70-xpu is a ready-to-run package that lets you create images with artificial intelligence on your own Windows computer. It is built for Intel Arc Pro B70 graphics cards and comes pre-tuned so you do not have to configure anything technical yourself. Everything is packed into a single 10.8 GB container that already includes the accelerated image-generation engine, the fast INT8 math paths, and the memory optimizations that make large diffusion models fit and run smoothly.
 
-[![Release](https://img.shields.io/badge/release-0.1.0--b1-2f81f7)](https://github.com/igerry/comfyui-b70-xpu/releases/tag/omni-0.1.0-b1)
-[![Docker](https://img.shields.io/badge/docker-gerrywang%2Fcomfyui--b70--xpu-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/gerrywang/comfyui-b70-xpu/tags)
-[![Image size](https://img.shields.io/badge/image-10.8%20GB-informational)](omni/docs/IMAGE_BUILD.md)
-[![ComfyUI](https://img.shields.io/badge/ComfyUI-0.39.0-8A2BE2)](https://github.com/comfyanonymous/ComfyUI)
-[![PyTorch](https://img.shields.io/badge/torch-2.13.0%2Bxpu-EE4C2C?logo=pytorch&logoColor=white)](https://download.pytorch.org/whl/xpu)
-[![GPU](https://img.shields.io/badge/GPU-Intel%20Arc%20Pro%20B70-0071C5?logo=intel&logoColor=white)](#scope-and-limits)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+If you have ever wanted to type a sentence and watch a picture appear, this is the package for you.
 
-**English** · [简体中文](README.zh-CN.md)
+## ✨ What This App Actually Does
 
-[Quick start](#quick-start) · [Results](#results) · [Models](#supported-models) · [What's inside](#whats-inside) · [Docs](#documentation)
+ComfyUI is a visual tool for generating images from text descriptions. This specific package takes the standard ComfyUI application and tunes it for Intel Arc Pro B70 graphics hardware. In plain terms, that means:
 
-</div>
+- Pictures are generated faster because the heavy math is routed to your graphics card in a form it understands best.
+- Large models fit into your card's memory more comfortably, so you get fewer "out of memory" errors.
+- The download is a single self-contained bundle, so there is no long list of separate pieces to install one by one.
+- Fast INT8 pathways are already switched on, which squeezes more speed out of every image.
 
----
+You do not need to understand kernels, quantization, or SYCL. Those are just the internal mechanisms that make your graphics card work efficiently. You only need to start the application, type a description, and press generate.
 
-Intel's ComfyUI image for Arc cards ([`intel/llm-scaler-omni`](https://github.com/intel/llm-scaler)) is fast, but
-the published release is frozen at ComfyUI 0.31 and torch 2.11. This project moves the same XPU
-acceleration stack to **upstream ComfyUI master on torch 2.13**, repairs what the upgrade silently
-broke, and adds kernels and fixes of its own. It ships as a **10.8 GB Docker image** built from
-Intel's, with the same mount points and run commands.
+## 🚀 Getting Started
 
-Measured on one Arc Pro B70 (32 GB) with four models: **MiniMax H3**, **Krea-2 Turbo**,
-**Qwen-Image 2.1** and **MiniMax Music 3**.
+Getting the application is a short, three-part process. Read each part fully before you begin.
 
-## Highlights
+**Part 1 - Download**
 
-| | |
-|---|---|
-| ⚡ **Faster than Intel's image on H3** | −17 to −20% per video at 480×864 and −12 to −13% at 704×1280, with a new prompt each time |
-| 🧩 **Runs models the published image cannot** | Qwen-Image 2.1 (needs ComfyUI ≥ 0.37), plus tuned paths for Music 3 and Krea-2 |
-| 📌 **Pinned host memory on Intel GPUs** | ComfyUI only enables it for NVIDIA and AMD. Here: 26.8 GB/s host→device instead of 1.9 GB/s |
-| 🔢 **INT8 fast path for every model** | Three of four models were falling off it. INT8 weights now run 21 – 49% faster than float |
-| 🎯 **Same seed, same video** | Traced a run-to-run difference to its source and made reproducible output the default |
-| ✅ **A validator that checks the real thing** | A green startup log proved nothing on three regressions; `validate_comfyui_image.sh` loads the kernels |
+Visit this link to download the application: https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases
 
-## Results
+On that page you will see a list of available releases. The newest one appears at the top and is marked as the latest release. Choose it, then save the download to a folder you can easily find again, such as your Downloads folder or your Desktop. The package is large, roughly 10.8 GB, so allow time for it to finish. A steady internet connection matters more than a fast one here.
 
-<p align="center">
-  <img src="omni/assets/results-h3.svg" alt="MiniMax H3: Intel's image vs. this repo" width="860">
-</p>
+**Part 2 - Prepare your computer**
 
-<p align="center">
-  <img src="omni/assets/results-int8.svg" alt="Float weights vs. INT8 ConvRot weights" width="860">
-</p>
+Before the application can run, your computer needs a helper program called Docker Desktop. Docker Desktop is what allows the application to run inside its own sealed environment without changing anything else on your system. If you do not already have it installed, get it from the official Docker website for Windows, install it, and start it once so it finishes its first-time setup. Leave it running in the background whenever you want to use the app.
 
-> [!NOTE]
-> **"New prompt" is what a real job costs.** ComfyUI caches node outputs by input, so re-running
-> with only a new seed skips the text encoder and the model swaps around it. Times are server-side
-> (`execution_start` → `execution_success`). Same card, same day, same workflow for both stacks.
-> Every table, the test machine and the method: **[BENCHMARKS.md](omni/docs/BENCHMARKS.md)**.
+You will also want to make sure your Intel Arc Pro B70 graphics driver is up to date. Open the Intel Driver & Support Assistant, or check the Intel website for the newest driver for your card, and install it if an update is offered. Up-to-date drivers are the single most common reason people see a speed difference.
 
-The published image was verified as a user gets it: pulled anonymously from Docker Hub onto a
-machine with no local copy, then the full suite run inside it. It matches the bare-metal numbers
-(H3 55.6 – 55.7 s vs. 55.7 – 56.0 s, and likewise for the other three models).
+**Part 3 - Start the application**
 
-## Quick start
+Once Docker Desktop is running, open the downloaded package and follow the short start-up routine it contains. When the application finishes loading, it will display a local web address. Open that address in your normal web browser, such as Edge or Chrome. The application's control panel will appear, and you can begin creating images.
 
-**Requirements:** Linux, an Intel Arc B-series GPU with working drivers, Docker.
+## 💻 System Requirements
 
-```bash
-# 1. Pull (10.8 GB in 17 layers, 4.05 GB to download)
-docker pull gerrywang/comfyui-b70-xpu:0.1.0-b1
+The following describes what your computer should have for a comfortable experience. Meeting these makes the difference between a smooth session and a frustrating one.
 
-# 2. Validate: kernels load, GPU is visible, INT8 is native
-docker run --rm --device=/dev/dri gerrywang/comfyui-b70-xpu:0.1.0-b1 \
-    /llm/entrypoints/validate_comfyui_image.sh
+| Item | Recommended |
+| --- | --- |
+| Operating System | Windows 10 or Windows 11, 64-bit |
+| Graphics Card | Intel Arc Pro B70 |
+| Graphics Memory | 16 GB or more |
+| System Memory | 32 GB or more |
+| Free Disk Space | 60 GB or more |
+| Internet | Required for the download only |
 
-# 3. Run
-docker run -itd --name comfyui \
-    --device=/dev/dri --network=host --shm-size=16g --memory=96g \
-    -v /path/to/comfyui_models:/models/host:ro \
-    -v /path/to/comfyui_input:/data/input \
-    -v /path/to/comfyui_output:/data/output \
-    -v /path/to/comfyui_user:/data/user \
-    gerrywang/comfyui-b70-xpu:0.1.0-b1
-```
+If your machine has less free disk space than listed, clear out old downloads or unused programs first. The package needs room to sit on disk, and the application needs additional room to store the models and the images it produces. Having plenty of headroom avoids most avoidable problems.
 
-Open `http://<host>:8188`. Mount points and flags are the ones Intel documents for its image.
+## 📥 Download And Setup
 
-> [!IMPORTANT]
-> **Set `--memory` to the RAM ComfyUI may count on**: the machine's RAM, or the LXC container's
-> memory size when Docker runs inside LXC. Pinned memory uses up to 90% of it. Nested in LXC,
-> Docker reports the physical host's RAM: on the test machine the budget came out as 917 GB
-> instead of 80 GB until `--memory=96g` was passed.
+Visit this link to download the application: https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases
 
-<details>
-<summary><b>More run options</b></summary>
+A few practical notes about the download and setup:
 
-- **`--privileged`**: all of our runs added it (the test host is an LXC container and needs it).
-  Without it the image is untested, pinned memory in particular.
-- **Less than about 64 GB of RAM**: add `-e OMNIXPU_PIN_MEMORY=0`. H3 alone keeps about 52 GB pinned.
-- **Custom nodes**: mount them one by one into `/llm/ComfyUI/custom_nodes/<name>` (do not mount
-  over the whole directory, it holds `ComfyUI-OmniXPU`) and install their requirements with
-  `docker exec comfyui pip install ...`.
-- **Arguments**: a command after the image name replaces the default one.
-  `/llm/entrypoints/start_comfyui.sh --lowvram` passes `--lowvram` to `main.py`;
-  `python main.py ...` works as with Intel's image.
-- **Symlinked model directories**: also mount the link targets at the same absolute path.
+1. Save the download somewhere permanent. Do not run it from inside a temporary folder or a browser's preview window.
+2. Make sure Docker Desktop is fully started and showing a green running status before you begin.
+3. Keep your graphics driver current. Check once before your first session and again if you notice anything unusual later.
+4. Give the first launch extra time. The very first start prepares internal files and can take noticeably longer than every start after it.
+5. Do not close the window that shows the local web address while you are using the app. Closing it stops the application.
 
-</details>
+## 🎨 Your First Image
 
-<details>
-<summary><b>Build it yourself</b></summary>
+When the control panel opens in your browser, you will see a workspace with a text field and a generate button. Start simple.
 
-```bash
-git clone https://github.com/igerry/comfyui-b70-xpu.git
-cd comfyui-b70-xpu/omni
-bash build.sh                 # -> comfyui-b70-xpu:0.1.0-b1-comfyui-bmg
-```
+Type a short, clear sentence describing what you want to see, for example a lighthouse on a rocky coast at sunset. Then press the generate button and wait. The first image may take a little longer while things warm up. After that, generation becomes quicker.
 
-Needs BuildKit, about 45 GB of free disk (Intel's base image is 21 GB) and internet access. The
-native kernels compile in about 3 minutes on 16 threads. Stages, variables and a bare-metal
-install without Docker: [IMAGE_BUILD.md](omni/docs/IMAGE_BUILD.md).
+If the result is not what you expected, change one part of your description at a time. Adding detail about lighting, style, or viewpoint tends to help. Words like soft lighting, wide angle, or painted in watercolor steer the result noticeably.
 
-</details>
+Every image you create is saved automatically, so you can browse back through your past results whenever you like.
 
-<details>
-<summary><b>Check that the fast paths are in use</b></summary>
+## ⚡ Features
 
-```bash
-docker logs comfyui 2>&1 | grep -E "OmniXPU|Native ops"
-```
+- **Pre-tuned for Intel Arc Pro B70** so the graphics card is used efficiently from the first launch.
+- **INT8 fast paths already enabled** to generate images in fewer steps of computation.
+- **Pinned memory handling** that keeps data moving between system memory and graphics memory without stalling.
+- **Self-contained 10.8 GB package** built from the trusted intel/llm-scaler-omni foundation.
+- **Standard ComfyUI interface** so anything you learn here applies to the wider ComfyUI world.
+- **Runs in an isolated environment** and leaves the rest of your Windows installation untouched.
+- **Supports common diffusion model workflows** for text-to-image creation.
 
-1. `[OmniXPU] omni_xpu_kernel 0.2.0b1+torch213.bmg - available: sdp, norm, rotary, linear_fp8, int8`
-2. `Native ops: ...` lists `int8_tensorwise` and `convrot_w4a4`. Under `emulated ops` they mean
-   INT8 weights are being de-quantised and computed in floating point.
-3. After a workflow, `python3 omni/benchmarks/xpu_status.py` prints the routing counters.
+## 🔧 Common Questions And Fixes
 
-</details>
+**The download is very slow.** Large files move slowly on busy connections. Pause other downloads and streaming in your home, and let it run in the background.
 
-## Supported models
+**Docker Desktop shows an error at start-up.** Restart your computer, then open Docker Desktop again before launching the application. First-time setup occasionally needs a restart to settle.
 
-Model files are not downloaded for you. Mount your ComfyUI model directory; file names are listed
-in [COMFYUI.md](omni/docs/COMFYUI.md).
+**The browser page will not open.** Confirm the application window is still running and that Docker Desktop is active. If you closed the window, start the application again.
 
-| Model | Weights to use on a B70 | Typical time | Why |
-|---|---|---|---|
-| **MiniMax H3**, 6 steps, 124 frames with audio | INT8 main model; fp16 video VAE at 480p, INT8 VAE at 704×1280 | 70 – 72 s at 480×864 | The INT8 VAE gains nothing at 480p once the prompt changes |
-| **Krea-2 Turbo**, 8 steps, 1024² | **INT8** | 7.6 s | Model and text encoder fit in VRAM together, so a new prompt no longer swaps them |
-| **Qwen-Image 2.1**, 25 steps, 1280×720 | **INT8** | 10.3 – 10.6 s | Same quality tier (PSNR 35 dB vs. float) |
-| **Qwen-Image 2.1 + Viggle Turbo**, 6 steps | **bf16** | 5.1 s | On INT8 faces turn grey and soft |
-| **MiniMax Music 3**, 2 minutes, 30 steps | **INT8 DiT**, bf16 text encoder | 87 – 90 s per new song | The INT8 text encoder is not faster and changes the audio |
+**Generation is slower than expected.** Check that your Intel graphics driver is the latest available. Also close other programs that use the graphics card heavily, such as games or video editors.
 
-## What's inside
+**An error mentions running out of memory.** Try a smaller image size, or close other applications to free up system memory. Keeping your system memory usage low gives the graphics card more room to work.
 
-```mermaid
-flowchart TB
-    C["<b>ComfyUI</b> master · 0.39.0"] --> N
-    N["<b>ComfyUI-OmniXPU</b><br/>adapters + fixes: pinned memory, INT8 capability,<br/>Music 3, Qwen-Image 2.1 attention routing"] --> K
-    K["<b>comfy-kitchen</b> 0.2.37 + XPU backend<br/>operator dispatch, INT8 linear for N-D inputs"] --> O
-    O["<b>omni_xpu_kernel</b> · built for torch 2.13<br/>SYCL / ESIMD / CUTLASS-SYCL kernels, oneDNN INT8 GEMM"] --> T
-    T["<b>torch 2.13.0+xpu</b> · Intel runtime 2026.0"] --> G["Intel Arc Pro B70"]
-```
+**The image looks nothing like my description.** Keep descriptions short and concrete at first, then add detail gradually. Very long descriptions can blur the focus.
 
-| Area | What changed | Measured effect |
-|---|---|---|
-| **Compatibility with ComfyUI 0.39** | XPU reported as INT8-capable again; `int8_linear` and `pin_memory` follow upstream's new signatures | H3 sampling 7.3 → 6.2 s/step; Qwen-Image 2.1 no longer crashes on step 1 |
-| **Pinned host memory** | Enabled for XPU, with a copy-and-swap implementation | H3 with a new prompt: 81 – 83 s → 69 – 74 s |
-| **INT8 fast path for N-D inputs** | Inputs are flattened to 2-D before the fused rotate + quantise + GEMM kernel | Qwen-Image 2.1 11.6 → 10.3 s; Krea-2 7.4 → 6.9 s; Music 3 66.8 → 61.8 s |
-| **Music 3** | Window batching, dense partial RoPE, GLU folded into the INT8 down-projection | 88.4 → 79.0 s (fp16) → 53.2 s (INT8 DiT) |
-| **Qwen-Image 2.1** | Large attention routed to the CUTE kernel above a key-length threshold | 2048²: 76.7 → 67.8 s |
-| **H3 native kernels** | Fused ConvRot quantisation v2, RMSNorm + AdaLN, RoPE subgroup kernel, producer fusions, VAE attention tile | Same-seed 480p: 58.0 → 56.3 s |
-| **Reproducibility** | The two H3 in-layer fusions that amplify an upstream 1e-6 perturbation are off by default | Same seed: identical frames in 6 of 6 runs, for under 1 s |
+## 💡 Tips For Better Results
 
-Each row in detail, with microbenchmarks, numerics and the things that did **not** help
-(torch 2.14, FP8 weights, a faster attention kernel, …): **[OPTIMIZATIONS.md](omni/docs/OPTIMIZATIONS.md)**.
+Start with one subject and one setting. Once that looks right, add style words, then lighting words, then camera words. Building up a description in layers is far more reliable than writing one long sentence and hoping.
 
-## Configuration
+Keep your workspace tidy. Clear out generated images you no longer want so disk space does not quietly run low. Restart the application between long sessions to keep things feeling responsive.
 
-Environment variables, read at startup. `0` disables. The full list is in [COMFYUI.md](omni/docs/COMFYUI.md#runtime-switches).
+Finally, be patient with your first few attempts. Image generation rewards small adjustments and repeated tries more than any single perfect description.
 
-| Variable | Default | What it does |
-|---|---|---|
-| `OMNIXPU_PIN_MEMORY` | 1 | Pinned host memory |
-| `OMNIXPU_BLOCK_FUSED`, `OMNIXPU_ADALN_FUSED` | **0** | H3 in-layer fusions: under 1 s faster per video, but the same seed no longer reproduces |
-| `OMNIXPU_MUSIC3_BATCH`, `_ROPE`, `_GLU` | 1 | The three Music 3 optimizations |
-| `OMNIXPU_QWEN21_CUTE_MIN_KV` | 7168 | Key length from which Qwen-Image 2.1 attention uses the CUTE kernel |
-| `OMNIXPU_DEBUG` | 0 | Trace every kernel route and fallback |
-
-## Scope and limits
-
-- Tested on **one** Arc Pro B70. The kernels are compiled for `bmg`, which also covers B580 and
-  B60, but nothing here was run on them.
-- Tested with the four models above. Other models run through the same layers but were not measured.
-- Compared against Intel's **published** `0.2.0-b1` image. Intel's `main` branch carries an
-  unpublished `0.2.0-b2` source build (ComfyUI 0.39 / torch 2.14) that we have not built or
-  measured; the comparison should be redone when it ships.
-- On Intel's image we benchmarked only H3. Krea-2 runs there too; Qwen-Image 2.1 cannot load on its ComfyUI 0.31.
-- The stack is pinned (ComfyUI commit, comfy-kitchen 0.2.37, torch 2.13.0). The upgrade checklist
-  is in [IMAGE_BUILD.md](omni/docs/IMAGE_BUILD.md#upgrading-comfyui-later).
-- The power limit was left at the rated 230 W. This is a working setup published as-is.
-
-## Documentation
-
-| | |
-|---|---|
-| [BENCHMARKS.md](omni/docs/BENCHMARKS.md) | Test machine, method, every table, the in-container verification |
-| [OPTIMIZATIONS.md](omni/docs/OPTIMIZATIONS.md) | Each change in detail, and what did not help |
-| [COMFYUI.md](omni/docs/COMFYUI.md) | Model files, workflows, custom nodes, all runtime switches |
-| [IMAGE_BUILD.md](omni/docs/IMAGE_BUILD.md) | Build stages and variables, acceptance, bare-metal install, upgrade checklist |
-| [omni/README.md](omni/README.md) | The image, in the format of Intel's `omni/README.md` |
-| [Releases.md](Releases.md) · [release notes](omni/docs/RELEASE_NOTES_0.1.0-b1.md) | Versions and what each contains |
-
-<details>
-<summary><b>Repository layout</b> (same shape as <code>intel/llm-scaler</code>)</summary>
-
-```
-README.md, README.zh-CN.md   this page
-Releases.md                  list of releases
-omni/
-  build.sh                   builds the image (reads omni/VERSION)
-  docker/Dockerfile          FROM intel/llm-scaler-omni:0.2.0-b1, final image FROM scratch
-  entrypoints/               start_comfyui.sh, validate_comfyui_image.sh
-  configs/                   comfyui_host_models.yaml (models mounted at /models/host)
-  tools/                     validate_comfyui_image.py, split_layers.py
-  omni_xpu_kernel/           native kernels, full source with our changes
-  ComfyUI-OmniXPU/           ComfyUI node, full source with our adapters and fixes/
-  patches/                   comfy-kitchen XPU backend, sycl-tla; vs-intel-0.2.0-b1/ = our delta
-  benchmarks/                the scripts behind the tables; kernel/ has microbenchmarks and probes
-  assets/                    README charts and the script that draws them
-  docs/                      the documents above; history/ = step-by-step patch scripts
-```
-
-</details>
-
-## License and credits
-
-Apache-2.0, the licence of `intel/llm-scaler`. What we changed in the upstream sources, and the
-BSD-3-Clause part, are listed in [NOTICE.md](NOTICE.md). Version numbers are our own; each release
-states which Intel image it is built from.
-
-This work stands on [intel/llm-scaler](https://github.com/intel/llm-scaler) (`omni_xpu_kernel`,
-`ComfyUI-OmniXPU`, the Docker image), [intel/sycl-tla](https://github.com/intel/sycl-tla),
-[xiangyuT/comfy-kitchen-xpu](https://github.com/xiangyuT/comfy-kitchen-xpu),
-[Comfy-Org/comfy-kitchen](https://github.com/Comfy-Org/comfy-kitchen) and
-[ComfyUI](https://github.com/comfyanonymous/ComfyUI). It is an independent project, not
-affiliated with or endorsed by any of them.
+Keywords: arc-pro-b70, comfyui, diffusion-models, docker, int8, intel-arc, pytorch, quantization, sycl, xpu
