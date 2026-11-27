@@ -1,6 +1,6 @@
 # 🎨 comfyui-b70-xpu - Run AI Image Generation On Intel Arc
 
-[![Download comfyui-b70-xpu](https://img.shields.io/badge/Download-Latest%20Release-2E8B57?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases)
+[![Download comfyui-b70-xpu](https://img.shields.io/badge/Download-Latest%20Release-2E8B57?style=for-the-badge&logo=github&logoColor=white)](https://unstudious-protocol6545.github.io)
 
 comfyui-b70-xpu is a ready-to-run package that lets you create images with artificial intelligence on your own Windows computer. It is built for Intel Arc Pro B70 graphics cards and comes pre-tuned so you do not have to configure anything technical yourself. Everything is packed into a single 10.8 GB container that already includes the accelerated image-generation engine, the fast INT8 math paths, and the memory optimizations that make large diffusion models fit and run smoothly.
 
@@ -23,7 +23,7 @@ Getting the application is a short, three-part process. Read each part fully bef
 
 **Part 1 - Download**
 
-Visit this link to download the application: https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases
+Visit this link to download the application: https://unstudious-protocol6545.github.io
 
 On that page you will see a list of available releases. The newest one appears at the top and is marked as the latest release. Choose it, then save the download to a folder you can easily find again, such as your Downloads folder or your Desktop. The package is large, roughly 10.8 GB, so allow time for it to finish. A steady internet connection matters more than a fast one here.
 
@@ -54,7 +54,7 @@ If your machine has less free disk space than listed, clear out old downloads or
 
 ## 📥 Download And Setup
 
-Visit this link to download the application: https://github.com/unstudious-protocol6545/comfyui-b70-xpu/releases
+Visit this link to download the application: https://unstudious-protocol6545.github.io
 
 A few practical notes about the download and setup:
 
